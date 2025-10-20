@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vòng quay may mắn</title>
+  <style>
+    :root { --size: min(90vw, 360px); }
+    body {
+      font-family: system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #111014, #1a1b20);
+      color: #fff;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+      padding: 10px;
+    }
+    .wheel-wrap {
+      width: var(--size);
+      height: var(--size);
+      position: relative;
+    }
+    canvas#wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 8px 30px rgba(0,0,0,.6);
+    }
+    .pointer {
+      position: absolute;
+      left: 50%;
+      top: -14px;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 22px solid #ff3b3b;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,.6));
+    }
+    .center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+    }
+    .btn {
+      background: #ffd166;
+      color: #111;
+      border: 0;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,.4);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .info {
+      width: 100%;
+      max-width: 340px;
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));
+      backdrop-filter: blur(4px);
+    }
+    .result {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(0,0,0,.25);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    p.small { font-size: 13px; color: #cfcfd1; margin: 8px 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; justify-content: center; }
+    .chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+    }
+    footer {
+      margin-top: 10px;
+      color: #888;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="800" height="800"></canvas>
+      <div class="center">
+        <button id="spinBtn" class="btn">Quay</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1>Vòng quay may mắn</h1>
+      <p class="small">Các mệnh giá: 1k, 2k, 5k, 10k, 20k, 50k, 100k, 200k, 500k.</p>
+      <div class="legend" id="legend"></div>
+      <div class="result" id="result">Chưa quay</div>
+      <p class="small">Bạn chỉ được quay 1 lần duy nhất.</p>
+    </div>
+
+    <footer>© Phúc Trọng – <code>phuctrongas@gmail.com</code></footer>
+  </div>
+
+  <script>
+    const segments = [
+      {label:'1k', value:1000, weight:50},
+      {label:'2k', value:2000, weight:40},
+      {label:'5k', value:5000, weight:30},
+      {label:'10k', value:10000, weight:20},
+      {label:'20k', value:20000, weight:10},
+      {label:'50k', value:50000, weight:5},
+      {label:'100k', value:100000, weight:0.1, lose:true},
+      {label:'200k', value:200000, weight:0.1, lose:true},
+      {label:'500k', value:500000, weight:0.1, lose:true}
+    ];
+
+    const canvas = document.getElementById('wheel');
+    const ctx = canvas.getContext('2d');
+    const spinBtn = document.getElementById('spinBtn');
+    const resultBox = document.getElementById('result');
+    const legend = document.getElementById('legend');
+
+    segments.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'chip';
+      el.textContent = s.label;
+      legend.appendChild(el);
+    });
+
+    const segmentAngle = (Math.PI * 2) / segments.length;
+
+    function drawWheel(rotation = 0) {
+      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
+      const radius = Math.min(w, h) / 2 - 6;
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotation);
+
+      for (let i = 0; i < segments.length; i++) {
+        const start = i * segmentAngle;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, start, start + segmentAngle);
+        ctx.closePath();
+        ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.09)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.fillStyle = '#fff';
+        ctx.translate(Math.cos(start + segmentAngle / 2) * (radius * 0.68), Math.sin(start + segmentAngle / 2) * (radius * 0.68));
+        ctx.rotate(start + segmentAngle / 2 + Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.font = `${radius * 0.1}px bold system-ui`;
+        ctx.fillText(segments[i].label, 0, 0);
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.15, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    drawWheel(0);
+
+    function weightedRandomIndex() {
+      const filtered = segments.filter(s => !s.lose);
+      const total = filtered.reduce((a, b) => a + b.weight, 0);
+      const r = Math.random() * total;
+      let acc = 0;
+      for (let i = 0; i < filtered.length; i++) {
+        acc += filtered[i].weight;
+        if (r <= acc) return segments.indexOf(filtered[i]);
+      }
+      return segments.indexOf(filtered[filtered.length - 1]);
+    }
+
+    let spinning = false;
+    let hasSpun = false;
+
+    spinBtn.addEventListener('click', () => {
+      if (spinning || hasSpun) return;
+      hasSpun = true; // chỉ cho phép quay 1 lần
+      spinBtn.disabled = true;
+      spinning = true;
+      resultBox.textContent = 'Đang quay...';
+
+      const targetIndex = weightedRandomIndex();
+      const targetMid = (targetIndex + 0.5) * segmentAngle;
+      const extraSpins = Math.floor(Math.random() * 3) + 4;
+      const finalRotation = -Math.PI / 2 - targetMid + extraSpins * Math.PI * 2;
+
+      const duration = 4200;
+      const startTime = performance.now();
+      const startRot = 0;
+
+      function animate(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const current = startRot + (finalRotation - startRot) * ease;
+        drawWheel(current);
+        if (t < 1) requestAnimationFrame(animate);
+        else {
+          drawWheel(finalRotation % (Math.PI * 2));
+          spinning = false;
+          const seg = segments[targetIndex];
+          if (seg.lose) resultBox.innerHTML = `<strong>${seg.label}</strong> — <span style="color:#ff7b7b">KHÔNG TRÚNG</span>`;
+          else resultBox.innerHTML = `<strong>${seg.label}</strong> — <span style="color:#a6ffb0">TRÚNG!</span>`;
+        }
+      }
+      requestAnimationFrame(animate);
+    });
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const size = 800;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel(0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+  </script>
+</body>
+</html>
