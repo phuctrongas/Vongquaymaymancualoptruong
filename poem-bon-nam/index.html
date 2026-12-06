@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bốn Năm, Mình Đừng Lạc Nhau</title>
+<style>
+:root{--rose:#d85c78;--ink:#573c48}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#ffe2e9 0,transparent 32%),radial-gradient(circle at 85% 80%,#f8dce5 0,transparent 35%),linear-gradient(135deg,#fff7f7,#fcecf1);display:flex;align-items:center;justify-content:center;padding:28px 14px;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.28}
+.hearts span{position:absolute;color:#df7891;font-size:20px;animation:float 12s linear infinite}
+.hearts span:nth-child(1){left:8%;animation-delay:-2s}.hearts span:nth-child(2){left:24%;animation-delay:-8s;font-size:14px}.hearts span:nth-child(3){left:72%;animation-delay:-5s;font-size:25px}.hearts span:nth-child(4){left:90%;animation-delay:-10s}
+@keyframes float{from{transform:translateY(110vh) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(-15vh) rotate(35deg);opacity:0}}
+.card{position:relative;width:min(720px,100%);padding:clamp(26px,6vw,58px);background:rgba(255,255,255,.88);border:1px solid #f1d5dd;border-radius:24px;box-shadow:0 22px 70px #a85b7020;text-align:center}
+.kicker{font:12px "Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#bd7185}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.15;margin:16px 0 8px;color:#a94d68}
+.subtitle{font:italic 16px "Segoe UI",Tahoma,Arial,sans-serif;color:#9c7a85;margin-bottom:30px}
+.poem{font-size:clamp(17px,2.5vw,20px);line-height:1.9;margin:0 auto;max-width:560px}
+.stanza{margin-bottom:18px}
+.end{font-style:italic;color:#b45270;margin-top:24px}
+.heart{font-size:26px;margin-top:20px;color:#d85c78}
+footer{font:12px "Segoe UI",Tahoma,Arial,sans-serif;color:#b18b96;margin-top:28px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="hearts"><span>♥</span><span>♡</span><span>♥</span><span>♡</span></div>
+<main class="card">
+<div class="kicker">Gửi em · Từ những điều còn thương</div>
+<h1>BỐN NĂM, MÌNH ĐỪNG LẠC NHAU</h1>
+<div class="subtitle">Có những người, dù đi qua giận hờn, vẫn là một phần rất dịu dàng trong ký ức.</div>
+<section class="poem">
+<div class="stanza">Bốn năm chẳng phải là dài nhất,
+Nhưng đủ để thương, đủ nhớ một người.
+Đủ những lần giận hờn rơi nước mắt,
+Đủ những lần xa cách chẳng thể cười.</div>
+<div class="stanza">Mình đã chia tay bao lần em nhỉ?
+Rồi lại quay về như chưa từng xa.
+Có những lúc tưởng tình yêu kết thúc,
+Nhưng trong tim vẫn chẳng thể buông ra.</div>
+<div class="stanza">Anh biết đôi lần anh làm em khóc,
+Có những vô tâm khiến mắt em buồn.
+Có những lời nói vô tình làm đau lắm,
+Để yêu thương dần hóa những tổn thương.</div>
+<div class="stanza">Bốn năm qua, mình từng vui em ạ,
+Từng hứa bên nhau đi hết cuộc đời.
+Đừng để những phút nóng lòng giận dỗi,
+Mà đánh mất người từng thương nhất thôi.</div>
+<div class="stanza">Anh chẳng hứa từ nay không cãi vã,
+Chỉ hứa học cách lắng nghe nhiều hơn.
+Nếu em mệt, anh sẽ không trách móc,
+Nếu em buồn, anh nguyện ở bên em.</div>
+<div class="stanza">Nếu còn thương, mình cho nhau cơ hội,
+Đừng vội buông khi vẫn muốn cạnh nhau.
+Bốn năm ấy đâu dễ dàng quên được,
+Anh vẫn mong mình đừng lạc mất nhau.</div>
+<div class="end">Anh không cần một tình yêu hoàn hảo,<br>Chỉ cần người con gái ấy vẫn là em.</div>
+</section>
+<div class="heart">♥</div>
+<footer>MỘT LỜI NHẮN NHỎ, GỬI NGƯỜI TỪNG RẤT QUAN TRỌNG</footer>
+</main>
+</body>
+</html>
